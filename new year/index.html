@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<link rel="stylesheet" href="edit.css">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For my baby</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Nunito:wght@400;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="stars" id="stars"></div>
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="container">
+
+        <div class="stage active" id="stage1">
+            <h1>A little surprise for you</h1>
+            <p class="subtitle">Before this year begins</p>
+
+            <div class="heart-box pulse-anim" id="heartBtn">
+                <svg class="progress-ring">
+                    <circle class="ring-bg" />
+                    <circle class="ring-fill" id="progressRing" />
+                </svg>
+                <div class="heart-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M11.645 20.91l-.007-.003-.022-.012a15.247 15.247 0 01-.383-.218 25.18 25.18 0 01-4.244-3.17C4.688 15.36 2.25 12.174 2.25 8.25 2.25 5.322 4.714 3 7.688 3A5.5 5.5 0 0112 5.052 5.5 5.5 0 0116.313 3c2.973 0 5.437 2.322 5.437 5.25 0 3.925-2.438 7.111-4.739 9.256a25.175 25.175 0 01-4.244 3.17 15.247 15.247 0 01-.383.219l-.022.012-.007.004-.003.001a.752.752 0 01-.704 0l-.003-.001z" />
+                    </svg></div>
+
+            </div>
+            <div class="instruction">Tap and Hold</div>
+        </div>
+
+        <div class="stage" id="stage2">
+            <div style="margin-bottom: 100px;">
+                <h1>Something is waiting for you</h1>
+            <p class="subtitle">Move the little distractions aside</p>
+            </div>
+            
+
+            <div class="cards-area" id="distractionArea">
+                <div class="gift" id="giftBox">🎁</div>
+
+                <div class="distraction-card c1">
+                    <div class="d-icon">🧠</div>Stress
+                </div>
+                <div class="distraction-card c2">
+                    <div class="d-icon">🌧️</div>Bad Days
+                </div>
+                <div class="distraction-card c3">
+                    <div class="d-icon">💼</div>J*b
+                </div>
+                <div class="distraction-card c4">
+                    <div class="d-icon">📍</div>Distance
+                </div>
+            </div>
+        </div>
+
+        <div class="stage" id="stage3">
+            <div class="ticket-wrapper">
+                <div class="golden-ticket">
+                    <div class="t-title">GOLDEN TICKET</div>
+                    <div class="t-sub">Valid for every day ahead</div>
+                    <div class="t-msg">"Unlimited Love for youu >.<"</div>
+                    <div class="t-footer">No expiration date</div>
+                </div>
+            </div>
+            <button class="btn-claim" id="claimBtn">CLAIM TICKET ></button>
+        </div>
+
+        <div class="stage" id="stage4">
+            
+                <h1>Some our moments from this year :3</h1>
+                <p class="subtitle">BABY TAPP THE PHOTO HEHE</p>
+            
+            
+
+            <div class="photo-stack" id="photoStack">
+                <div class="polaroid p1">
+                    <img src="hart.jpg"
+                        alt="Memory">
+                </div>
+                <div class="polaroid p2">
+                    <img src="gen.jpg"
+                        alt="Memory">
+                </div>
+                <div class="polaroid p3">
+                    <img src="mc.jpg"
+                        alt="Memory">
+                </div>
+                <div class="tap-hint">Tap photo</div>
+            </div>
+        </div>
+
+        <div class="stage" id="stage5">
+            <h1>For my BABYY</h1>
+            <p class="subtitle">Tap the card to read</p>
+
+            <div class="book-wrap" id="finalCard">
+                <div class="static-page">
+                    <h2 style="color:#f473f6; font-family:'Fredoka'; margin-bottom:15px;">Wish you the best!</h2>
+                    <p style="color:#666; font-size:0.9rem; line-height:1.6;">
+                        Happy New Year, sayang ❤️ Thank you for being my peace, my smile, and my biggest treasure. Im soooo happy that im ending this year with you.Every moment with you feels special, and Im so grateful to start another beautiful year with you.
+                        <br><br>
+                        With love,<br><strong>Yours Truly</strong>
+                    </p>
+                    
+                </div>
+
+                <div class="book-cover">
+                    <div class="front-face">
+                        <div class="card-decor">🎉 🎉</div>
+                        <div class="card-title">HAPPY<br>NEW YEAR</div>
+                        <div class="year-text">2026</div>
+                        <div class="card-decor">☃️ 🧸</div>
+                    </div>
+                    <div class="back-face">
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        /* --- STARS BACKGROUND --- */
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 50; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = Math.random() * 2 + 1;
+            star.style.width = size + 'px';
+            star.style.height = size + 'px';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.setProperty('--duration', (Math.random() * 3 + 2) + 's');
+            star.style.setProperty('--delay', (Math.random() * 5) + 's');
+            star.style.setProperty('--opacity', Math.random() * 0.7 + 0.3);
+            starsContainer.appendChild(star);
+        }
+
+        /* --- STAGE NAVIGATION --- */
+        function nextStage(currentId, nextId) {
+            document.getElementById(currentId).classList.add('hidden');
+            document.getElementById(currentId).classList.remove('active');
+
+            setTimeout(() => {
+                const nextEl = document.getElementById(nextId);
+                nextEl.classList.add('active');
+
+                // Specific logic per stage
+                // if (nextId === 'stage2') setTimeout(scatterCards, 500);
+            }, 600);
+        }
+
+        /* --- STAGE 1: HEART LOGIC --- */
+        const heartBtn = document.getElementById('heartBtn');
+        const progressRing = document.getElementById('progressRing');
+        const circumference = 377; // 2 * pi * 60
+        let holdTimer;
+        let progress = 0;
+        const holdDuration = 1500; // ms
+
+        function startHold(e) {
+            e.preventDefault(); // prevent touch scroll
+            heartBtn.classList.remove('pulse-anim');
+            heartBtn.style.transform = 'scale(0.95)';
+
+            holdTimer = setInterval(() => {
+                progress += 20;
+                const offset = circumference - (progress / holdDuration) * circumference;
+                progressRing.style.strokeDashoffset = offset;
+
+                if (progress >= holdDuration) {
+                    clearInterval(holdTimer);
+                    triggerConfetti();
+                    nextStage('stage1', 'stage2');
+                }
+            }, 20);
+        }
+
+        function endHold() {
+            clearInterval(holdTimer);
+            heartBtn.style.transform = 'scale(1)';
+            if (progress < holdDuration) {
+                progress = 0;
+                progressRing.style.strokeDashoffset = circumference;
+                heartBtn.classList.add('pulse-anim');
+            }
+        }
+
+        heartBtn.addEventListener('mousedown', startHold);
+        heartBtn.addEventListener('touchstart', startHold);
+        heartBtn.addEventListener('mouseup', endHold);
+        heartBtn.addEventListener('mouseleave', endHold);
+        heartBtn.addEventListener('touchend', endHold);
+
+
+        /* --- STAGE 2: DISTRACTIONS --- */
+        // Select all cards
+        const distractionCards = document.querySelectorAll('.distraction-card');
+        const giftBox = document.getElementById('giftBox');
+
+        distractionCards.forEach(card => {
+            card.addEventListener('click', (e) => {
+                e.stopPropagation(); // Stop click from affecting other things
+
+                // Add the 'fly' class to the clicked card
+                card.classList.add('fly');
+
+                // Check if all cards have flown away
+                checkAllCleared();
+            });
+        });
+
+        function checkAllCleared() {
+            // Count how many cards do NOT have the 'fly' class
+            const remaining = document.querySelectorAll('.distraction-card:not(.fly)').length;
+
+            // If no cards remaining, activate the gift box
+            if (remaining === 0) {
+                setTimeout(() => {
+                    giftBox.classList.add('active');
+                }, 300); // Slight delay for smoothness
+            }
+        }
+
+        // Gift Box Click
+        giftBox.addEventListener('click', () => {
+            if (giftBox.classList.contains('active')) {
+                triggerConfetti();
+                nextStage('stage2', 'stage3');
+            }
+        });
+
+        /* --- STAGE 3: CLAIM TICKET --- */
+        document.getElementById('claimBtn').addEventListener('click', () => {
+            nextStage('stage3', 'stage4');
+        });
+
+        /* --- STAGE 4: PHOTOS --- */
+        const photoStack = document.getElementById('photoStack');
+        const photos = photoStack.querySelectorAll('.polaroid');
+        let photoIndex = photos.length - 1; // Start from top
+
+        photoStack.addEventListener('click', () => {
+            if (photoIndex >= 0) {
+                photos[photoIndex].classList.add('fly-off');
+                photoIndex--;
+
+                // When last photo flies off
+                if (photoIndex < 0) {
+                    setTimeout(() => nextStage('stage4', 'stage5'), 800);
+                }
+            }
+        });
+
+        /* --- STAGE 5: FINAL CARD --- */
+        const finalCard = document.getElementById('finalCard');
+        finalCard.addEventListener('click', () => {
+            finalCard.classList.toggle('open');
+            if (finalCard.classList.contains('open')) {
+                setTimeout(triggerConfetti, 300);
+            }
+        });
+
+        /* --- CONFETTI EFFECT --- */
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particles = [];
+        const colors = ['#ff66c4', '#f9d56e', '#6eb5f9', '#ffffff'];
+
+        function triggerConfetti() {
+            for (let i = 0; i < 80; i++) {
+                particles.push({
+                    x: window.innerWidth / 2,
+                    y: window.innerHeight / 2,
+                    w: Math.random() * 8 + 4,
+                    h: Math.random() * 8 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    vx: (Math.random() - 0.5) * 15,
+                    vy: (Math.random() - 0.5) * 15 - 5,
+                    grav: 0.4
+                });
+            }
+        }
+
+        function loopConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((p, index) => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += p.grav;
+                p.vx *= 0.96; // drag
+
+                ctx.fillStyle = p.color;
+                ctx.fillRect(p.x, p.y, p.w, p.h);
+
+                if (p.y > window.innerHeight) particles.splice(index, 1);
+            });
+            requestAnimationFrame(loopConfetti);
+        }
+        loopConfetti();
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+    </script>
+</body>
+
+</html>

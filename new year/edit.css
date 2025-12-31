@@ -1,0 +1,661 @@
+
+        /* --- RESET & BASICS --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --bg-dark: #89CFF0;
+            --bg-card: #1f1128;
+            --primary: #ff66c4;
+            --accent-yellow: #f9d56e;
+            --accent-blue: #6eb5f9;
+            --text-light: #f0e6f5;
+            --text-dim: #a690b0;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            /* Subtle radial gradient background */
+            background-image:
+                radial-gradient(circle at 10% 20%, #89CFF0(39.32% 60.33 -96.15) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, #89CFF0(240, 69, 220) 0%, transparent 20%);
+            color: var(--text-light);
+            font-family: 'Nunito', sans-serif;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* --- BACKGROUND STARS ANIMATION --- */
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background: rgb(241, 85, 231);
+            border-radius: 50%;
+            opacity: 0;
+            animation: twinkle var(--duration) ease-in-out infinite;
+            animation-delay: var(--delay);
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: 0;
+                transform: scale(0.2);
+            }
+
+            50% {
+                opacity: var(--opacity);
+                transform: scale(1);
+            }
+        }
+
+        /* --- STAGE MANAGEMENT --- */
+        .container {
+            width: 100%;
+            max-width: 450px;
+            /* Mobile width constraint */
+            height: 100%;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .stage {
+            position: absolute;
+            gap: 18px;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.95);
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .stage.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: scale(1);
+        }
+
+        .stage.hidden {
+            opacity: 0;
+            transform: scale(1.1);
+            pointer-events: none;
+        }
+
+        h1 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.8rem;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            padding: 0 20px;
+        }
+
+        .subtitle {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        /* --- STAGE 1: TAP & HOLD --- */
+        .heart-box {
+            /* background: var(--bg-card); */
+            width: 260px;
+            /* height: 260px; */
+            border-radius: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            /* box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3); */
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+
+        .heart-box:active {
+            transform: scale(0.98);
+        }
+
+        /* Circular Progress SVG */
+        .progress-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-90deg);
+            width: 140px;
+            height: 140px;
+        }
+
+        .progress-ring circle {
+            fill: transparent;
+            stroke-width: 6;
+            r: 60;
+            cx: 70;
+            cy: 70;
+            stroke-linecap: round;
+        }
+
+        .ring-bg {
+            stroke: rgba(0, 0, 0, 0.183);
+        }
+
+        .ring-fill {
+            stroke: var(--primary);
+            stroke-dasharray: 377;
+            /* 2 * PI * 60 */
+            stroke-dashoffset: 377;
+            transition: stroke-dashoffset 0.05s linear;
+        }
+
+        .heart-icon {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Style the SVG specifically */
+        .heart-icon svg {
+            width: 70px;
+            /* Sets the size of the heart */
+            height: 70px;
+            fill: var(--primary);
+            /* Uses your pink color variable */
+            filter: drop-shadow(0 0 5px rgba(255, 102, 196, 0.5));
+            /* Adds a nice glow */
+        }
+
+        .pulse-anim {
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .instruction {
+            margin-top: 50px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-dim);
+        }
+
+        /* --- STAGE 2: DISTRACTIONS --- */
+        .cards-area {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin-bottom: 30px;
+        }
+
+        .distraction-card {
+            position: absolute;
+            width: 130px;
+            height: 170px;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.1rem;
+            color: #333;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+
+            /* Centered initially */
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(var(--r));
+
+            /* Smooth movement animation */
+            transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        .d-icon {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+        }
+
+        /* Initial Positions */
+        .c1 {
+            background: #ffeaa7;
+            --r: -6deg;
+            z-index: 5;
+        }
+
+        /* Yellow */
+        .c2 {
+            background: #74b9ff;
+            --r: 8deg;
+            z-index: 4;
+        }
+
+        /* Blue */
+        .c3 {
+            background: #ff7675;
+            --r: -12deg;
+            z-index: 3;
+        }
+
+        /* Red */
+        .c4 {
+            background: #fab1a0;
+            --r: 4deg;
+            z-index: 2;
+        }
+
+        /* Orange */
+
+        /* "Fly" states - triggered individually 
+   We removed 'opacity: 0' so they stay visible.
+   We use pointer-events: none so you can click the gift underneath.
+*/
+
+        /* Top Left */
+        .c1.fly {
+            transform: translate(-140%, -120%) rotate(-15deg);
+            pointer-events: none;
+        }
+
+        /* Top Right */
+        .c2.fly {
+            transform: translate(40%, -120%) rotate(10deg);
+            pointer-events: none;
+        }
+
+        /* Bottom Left */
+        .c3.fly {
+            transform: translate(-140%, 30%) rotate(-10deg);
+            pointer-events: none;
+        }
+
+        /* Bottom Right */
+        .c4.fly {
+            transform: translate(40%, 30%) rotate(5deg);
+            pointer-events: none;
+        }
+
+        .gift {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #e056fd, #d147c1);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+            box-shadow: 0 0 30px rgb(238, 101, 217);
+            z-index: 1;
+            /* Below cards initially */
+            transition: all 0.5s ease;
+            cursor: pointer;
+            pointer-events: none;
+        }
+
+        /* Active gift state */
+        .gift.active {
+            transform: translate(-50%, -50%) scale(1.1);
+            animation: giftPulse 2s infinite;
+            pointer-events: auto;
+            /* Now clickable */
+            z-index: 10;
+            /* Bring to front */
+        }
+
+        @keyframes giftPulse {
+            0% {
+                box-shadow: 0 0 30px rgba(224, 86, 253, 0.6);
+            }
+
+            50% {
+                box-shadow: 0 0 50px rgba(224, 86, 253, 0.9);
+            }
+
+            100% {
+                box-shadow: 0 0 30px rgba(224, 86, 253, 0.6);
+            }
+        }
+
+        /* --- STAGE 3: GOLDEN TICKET --- */
+        .ticket-wrapper {
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .golden-ticket {
+            width: 320px;
+            height: 190px;
+            background: linear-gradient(135deg, #333, #000);
+            border: 2px solid #ffd700;
+            border-radius: 16px;
+            position: relative;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.2);
+            animation: float 3s ease-in-out infinite;
+            overflow: hidden;
+        }
+
+        /* Shine effect */
+        .golden-ticket::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -150%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.2), transparent);
+            transform: skewX(-20deg);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% {
+                left: -150%;
+            }
+
+            50% {
+                left: 150%;
+            }
+
+            100% {
+                left: 150%;
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .t-title {
+            color: #ffd700;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+        }
+
+        .t-sub {
+            color: #888;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #444;
+            padding-bottom: 5px;
+            display: inline-block;
+        }
+
+        .t-msg {
+            color: var(--primary);
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+        }
+
+        .t-footer {
+            color: #555;
+            font-size: 0.6rem;
+            margin-top: auto;
+        }
+
+        .btn-claim {
+            margin-top: 40px;
+            background: transparent;
+            border: 1px solid rgba(0, 0, 0, 0.845);
+            color: #000000;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-claim:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #fff;
+        }
+
+        /* --- STAGE 4: PHOTOS --- */
+        .photo-stack {
+            position: relative;
+            width: 260px;
+            height: 340px;
+        }
+
+        .polaroid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            padding: 12px 12px 50px 12px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            border-radius: 4px;
+            transform-origin: 50% 100%;
+            transition: transform 0.6s ease, opacity 0.6s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 2px;
+            background: #eee;
+        }
+
+        /* Stack rotations */
+        .p3 {
+            z-index: 3;
+            transform: rotate(-2deg);
+        }
+
+        .p2 {
+            z-index: 2;
+            transform: rotate(3deg);
+        }
+
+        .p1 {
+            z-index: 1;
+            transform: rotate(-4deg);
+        }
+
+        .fly-off {
+            transform: translate(150px, -100px) rotate(20deg);
+            opacity: 0;
+        }
+
+        .tap-hint {
+            position: absolute;
+            bottom: -40px;
+            width: 100%;
+            text-align: center;
+            color: var(--text-dim);
+            font-size: 0.8rem;
+            animation: fadeInOut 2s infinite;
+        }
+
+        @keyframes fadeInOut {
+
+            0%,
+            100% {
+                opacity: 0.4;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        /* --- STAGE 5: GREETING CARD --- */
+        .book-wrap {
+            width: 300px;
+            height: 420px;
+            position: relative;
+            perspective: 1500px;
+        }
+
+        .book-cover {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            transform-style: preserve-3d;
+            transform-origin: left;
+            transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 2;
+        }
+
+        .book-wrap.open .book-cover {
+            transform: rotateY(-180deg);
+        }
+
+        /* The front of the card (Cover) */
+        .front-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            background: #f483e3;
+            border-radius: 12px 4px 4px 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: inset 5px 0 10px rgba(0, 0, 0, 0.05), 5px 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 2;
+        }
+
+        /* The back of the cover (Inside Left) */
+        .back-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            background: #fffaf0;
+            border-radius: 4px 12px 12px 4px;
+            transform: rotateY(180deg);
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: left;
+            box-shadow: inset -5px 0 10px rgba(0, 0, 0, 0.05);
+            font-size: 0.95rem;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        /* The Static Base (Inside Right) */
+        .static-page {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #fffaf0;
+            border-radius: 12px;
+            z-index: 1;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            text-align: center;
+        }
+
+        /* Decoration */
+        .card-decor {
+            font-size: 3rem;
+            margin: 15px 0;
+        }
+
+        .year-text {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: #f39c12;
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .card-title {
+            color: #e74c3c;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2rem;
+            line-height: 1.1;
+            margin-bottom: 10px;
+        }
+
+        .msg-highlight {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+        /* Confetti Canvas */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+    
